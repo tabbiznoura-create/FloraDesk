@@ -7,52 +7,58 @@
     
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <script src="https://unpkg.com/lucide@latest"></script>
-
+        <script src="./js/main.js" defer></script>
 </head>
 <body class="bg-green-50">
     <!-- Navbar -->
      <div class="flex min-h-screen">
         <!-- sidebar -->
-        <aside class="w-64 bg-green-950 text-white p-5 flex flex-col">
-            <div class=" mb-10"> 
+            <aside class="w-16 md:w-52 lg:w-64 shrink-0 bg-green-950 text-white p-2 md:p-5 flex flex-col">            
+            
+                <div class="mb-10">
+
                 <img 
-            class="h-16 w-16 obect-contain object-cover object-[center_90%] rounded-full flex flex-col" 
+            class="h-10 w-10 md:h-16 md:w-16 object-cover object-[center_90%] rounded-full flex flex-col" 
             src="assets/Images/1.jpg" 
             alt="logo profile" >
-            <h2 class=" text-xl font font-bold">FloraDask</h2>
-            <p class="text-sm text-green-200">Cultivons un avenir vert 🌱</p>
+
+            <h2 class="hidden md:block text-xl font font-bold mt-2">FloraDask</h2>
+            <p class="hidden md:block text-sm text-green-200">Cultivons un avenir vert 🌱</p>
             </div>
 
 
             <nav class="flex flex-col gap-3">
             
-                    <a href="" class="flex items-center gap-3 bg-green-800 p-3 rounded-lg"><i data-lucide="layout-dashboard"></i>Tableau de bord</a>
+                    <a href="" title="Tableau de bord" class="flex items-center justify-center md:justify-start gap-3 bg-green-800 p-3 hover:bg-green-800 rounded-lg"><i data-lucide="layout-dashboard"></i>
+                        <span class="hidden md:inline">Tableau de bord</span></a>
                     
-               
-
-                
-                    <a href="" class="flex items-center gap-3 hover:bg-green-800 p-3 rounded-lg"><i data-lucide ="sprout"></i>Gestion des plantes</a>
+                    <a href="" title="gestion des plantes" class="flex items-center justify-center md:justify-start gap-3 p-3 hover:bg-green-800 rounded-lg"><i data-lucide="sprout"></i>
+                        <span class="hidden md:inline">Gestion des plantes</span></a>
             
-                    <a href="" class="flex items-center gap-3 hover:bg-green-800 p-3 rounded-lg"><i data-lucide="package"></i>stock</a>
+                    <a href="" title="stock" class="flex items-center justify-center md:justify-start gap-3 p-3 hover:bg-green-800 rounded-lg"><i data-lucide="package"></i>
+                        <span class="hidden md:inline">stock</span></a>
             
-                    <a href="" class="flex items-center gap-3 hover:bg-green-800 p-3 rounded-lg"><i data-lucide="droplets"></i>Arrosage</a>
+                    <a href="" title="arrosage" class="flex items-center justify-center md:justify-start gap-3 p-3 hover:bg-green-800 rounded-lg"><i data-lucide="droplets"></i>
+                        <span class="hidden md:inline">Arrosage</span></a>
 
-                    <a href="" class="flex items-center gap-3 hover:bg-green-800 p-3 rounded-lg"><i data-lucide="cloud-sun"></i>Météo</a>
+                    <a href="" title="meteo" class="flex items-center justify-center md:justify-start gap-3 p-3 hover:bg-green-800 rounded-lg"><i data-lucide="cloud-sun"></i>
+                        <span class="hidden md:inline">Météo</span></a>
                 
-                    <a href="" class="flex items-center gap-3 hover:bg-green-800 p-3 rounded-lg"><i data-lucide="settings"></i>Paramètres</a>
-               
+                    <a href="" title="Paramètres" class="flex items-center justify-center md:justify-start gap-3 hover:bg-green-800 p-3 rounded-lg"><i data-lucide="settings"></i>
+                        <span class="hidden md:inline">Paramètres</span></a>
             </nav>
-
-            <button class="flex items-center gap-3 p-3 mt-auto hover:bg-green-800 rounded-lg">
+            <button class="flex items-center justify-center md:jistify-start gap-3 p-3 mt-auto hover:bg-green-800 rounded-lg"
+            aria-label="deconnexion">
                 <i data-lucide="log-out"></i>
-                Déconnexion
+                <span class="hidden md:inline">Déconnexion</span>
+                
             </button>
             
             
             
         </aside>
 
-        <main class="flex-1 min-w-0 p-6">
+        <main class="flex-1 min-w-0 p-3 sm:p-4 md:p-6">
             <div class="mb-8">
             <h1 class="text-2xl font-bold text-green-950">Bonjour Utilisateur !👋</h1>
             <p class="text-gray-500 mt-1">Voici un aperçu de votre pépinière aujourd'hui.</p>
@@ -106,7 +112,7 @@
 
                             
                 <select id="ville"
-                class="border border-gray-200 rounded-2xl p-2 outline-none focus:ring-2 focus:ring-green-500 shadow-md"
+                class="border border-gray-200 rounded-lg p-2 outline-none focus:ring-2 focus:ring-green-500 shadow-sm"
                 >
                 <option value="">Chargement des villes...</option>
                 </select>
@@ -171,7 +177,7 @@
      <section class="bg-white p-5 rounded-xl shadow-lg border border-green-100">
 
 
-<div class="flex flex-wrap justify-between items-center gap-4">
+<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-5">
 
     <div>
         <h2 class="text-lg font-bold text-green-950">
@@ -184,7 +190,9 @@
     
     <button 
     id="addPlantBtn"
-    class="bg-green-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-green-800"
+    class="bg-green-700 text-white px-4 py-2 rounded-lg flex 
+    items-center gap-2 hover:bg-green-800 w-full sm:w-auto"
+    aria-label="Ajouter une plante"
     >
     <i data-lucide="plus"></i>
     Ajouter une plante
@@ -222,65 +230,69 @@
     <option value="stock">Qté en stock</option>
 
     </select>
-
+</div>
     <!-- Plant Cards -->
 
     <div
     id="plantsContainer"
     class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-
     </div>
 
-    <!-- <template> -->
+    <template id="plantTemplate">
         <article class="border border-gray-200 rounded-xl overflow-hidden shadow-lg">
 
                         <img
-                            src="assets/Images/rose.jpg"
-                            alt="Rose"
-                            class="w-full h-40 object-cover"
+                            src=""
+                            alt="plante photo"
+                            class="plantImage w-full h-40 object-cover"
                         >
 
                         <div class="p-4">
 
                             <div class="flex justify-between items-center">
-                                <h3 id="planteType" class="font-bold text-green-950">
-                                    Rose
+                                <h3 class="plantename font-bold text-green-950">
                                 </h3>
 
-                                <span id="stockType" class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">
-                                    Disponible
+                                <span class="plantSientificName bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">
                                 </span>
                             </div>
 
-                            <p class="text-sm text-gray-500 mt-1">
-                                Ornementale
+                            <p class="plantCategory text-sm text-gray-500 mt-1">
+                                
                             </p>
 
                             <p class="text-sm mt-3">
-                                Quantité : <strong>120</strong>
+                                Quantité : <strong class="plantQuantity"></strong>
                             </p>
 
                             <p class="text-sm mt-1">
-                                Prix unitaire : <strong>25 DH</strong>
+                                Prix unitaire : <strong class="plantPrice"> DH</strong>
                             </p>
 
-                            <div class="flex justify-end gap-2 mt-4">
+                            <div class="flex justify-end gap-0 mt-4">
 
-                                <button class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg">
-                                    <i data-lucide="pencil" class="text-green-700 bg-green-100 object-cover h-10 w-10 px-2 rounded-full"></i>
+                                <button 
+                                type="button"
+                                class="editBtn p-2 text-blue-600 hover:bg-blue-50 rounded-lg"
+                                aria-label="Modifier cette plante">
+                                    
+                                <i data-lucide="pencil" class="text-yellow-700 bg-green-50 object-cover h-9 w-9 px-2 rounded-full"></i>
                                 </button>
 
-                                <button class="p-2 text-red-600 hover:bg-red-50 rounded-lg">
-                                    <i data-lucide="trash-2" class="text-red-700 bg-red-100 object-cover h-10 w-10 px-2 rounded-full"></i>
+                                <button 
+                                type="button"
+                                class="deleteBtn p-2 text-red-600 hover:bg-red-50 rounded-lg"
+                                aria-label="suppremer cette plante"    >
+                                <i data-lucide="trash-2" class="text-yellow-700 bg-red-50 object-cover h-9 w-9 px-2 rounded-full"></i>
                                 </button>
 
                             </div>
 
                         </div>
-                    </article>
-    <!-- </template> -->
+        </article>
+    </template>
 
-</div>
+
 
                 <!-- Empty State -->
                 <p id="emptyMessage" class="hidden text-center text-gray-500 py-8">
@@ -290,15 +302,124 @@
 
     </section>
 
+
+<div id="addModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+
+    <form id="addForm" class="bg-green-50 p-6 rounded-xl shadow-lg w-full max-w-md">
+
+        <h2 class="text-xl font-bold text-green-900 mb-5">
+            Ajouter une plante
+        </h2>
+
+        <label for="addName" class="block mb-1">Nom</label>
+        <input type="text" id="addName" class="bg-white shadow-lg border-gray-300 border rounded-lg p-2 w-full mb-1">
+        <p id="nameError" class="text-red-500 text-sm mb-3"></p>
+
+        <label for="addScientificName" class="block mb-1">Nom scientifique</label>
+        <input type="text" id="addScientificName" class="bg-white shadow-lg border-gray-300 border rounded-lg p-2 w-full mb-1">
+        <p id="scientificNameError" class="text-red-500 text-sm mb-3"></p>
+
+        <label for="addCategory" class="block mb-1">Catégorie</label>
+        <input type="text" id="addCategory" class="bg-white shadow-lg border-gray-300 border rounded-lg p-2 w-full mb-1">
+        <p id="categoryError" class="text-red-500 text-sm mb-3"></p>
+
+        <label for="addQuantity" class="block mb-1">Quantité</label>
+        <input type="number" id="addQuantity" min="0" class="bg-white shadow-lg border-gray-300 border rounded-lg p-2 w-full mb-1">
+        <p id="quantityError" class="text-red-500 text-sm mb-3"></p>
+
+        <label for="addPrice" class="block mb-1">Prix unitaire</label>
+        <input type="number" id="addPrice" min="0" step="0.01" class="bg-white shadow-lg border-gray-300 border rounded-lg p-2 w-full mb-1">
+        <p id="priceError" class="text-red-500 text-sm mb-3"></p>
+
+        <label for="addImage" class="block mb-1">Photo de la plante</label>
+        <input type="file" id="addImage" accept="image/*" class="bg-white shadow-lg border-gray-300 border rounded-lg p-2 w-full mb-5">
+
+        <div class="flex justify-end gap-3">
+            <button type="button" id="cancelAdd" class="bg-gray-200 px-4 py-2 rounded-lg">
+                Annuler
+            </button>
+
+            <button type="submit" class="bg-green-700 text-white px-4 py-2 rounded-lg">
+                Ajouter
+            </button>
+        </div>
+
+    </form>
+</div>
+
+
+<div id="deleteModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 shadow-2xl">
+
+    <div class="bg-green-50 p-6 rounded-xl shadow-lg w-80">
+        <h2 class="text-lg font-bold mb-3"
+        >
+            Confirmer la suppression
+        </h2>
+
+        <p class="mb-5">
+            Voulez-vous vraiment supprimer cette plante ?
+        </p>
+
+        <div class="flex justify-end gap-3">
+            <button id="cancelDelete" type="button"
+            class="hover:bg-gray-200 rounded-lg p-2"
+            aria-label="Annuler la suppression">
+                Annuler
+            </button>
+
+            <button id="confirmDelete" type="button"
+            class="hover:bg-green-700 rounded-lg p-2"
+            aria-label="confirmer la suppression">
+                Confirmer
+            </button>
+        </div>
+    </div>
+</div>
+
         </main>
     </div>
+
+
+<div id="editModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+
+    <form id="editForm" class="bg-green-50 p-6 rounded-xl shadow-lg w-full max-w-md">
+
+        <h2 class="text-xl font-bold text-green-900 mb-5">
+            Modifier une plante
+        </h2>
+
+        <label for="editName" class="block mb-1">Nom</label>
+        <input type="text" id="editName" class="shadow-lg bg-white border-gray-300 border rounded-lg p-2 w-full mb-3" required>
+
+        <label for="editScientificName" class="block mb-1">Nom scientifique</label>
+        <input type="text" id="editScientificName" class="shadow-lg bg-white border-gray-300 border rounded-lg p-2 w-full mb-3" required>
+
+        <label for="editCategory" class="block mb-1">Catégorie</label>
+        <input type="text" id="editCategory" class="shadow-lg bg-white border-gray-300 border rounded-lg p-2 w-full mb-3" required>
+
+        <label for="editQuantity" class="block mb-1">Quantité</label>
+        <input type="number" id="editQuantity" min="0" class="shadow-lg bg-white border-gray-300 border rounded-lg p-2 w-full mb-3" required>
+
+        <label for="editPrice" class="block mb-1">Prix unitaire</label>
+        <input type="number" id="editPrice" min="0" step="0.01" class="shadow-lg bg-white border-gray-300 border rounded-lg p-2 w-full mb-5" required>
+
+        <div class="flex justify-end gap-3">
+            <button type="button" id="cancelEdit" class="hover:bg-gray-200 px-4 py-2 rounded-lg">
+                Annuler
+            </button>
+
+            <button type="submit" class="hover:bg-green-700 px-4 py-2 rounded-lg">
+                Enregistrer
+            </button>
+        </div>
+
+    </form>
+</div>
 
 
 
     <script>
     lucide.createIcons();
     </script>
-
-
 </body>
 </html>
