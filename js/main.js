@@ -24,16 +24,24 @@ let plantToDelete = null;
 let plantToEdit = null;
 let imageData = "";
 
+function verifierStockCritique() {
+    const plantesCritiques = plants.filter(function(plant) {
+        return plant.quantity <= 5;
+    });
+
+    return plantesCritiques;
+}
+
 function calculerKPI() {
-    const nombreReferences = plants.length
+    const nombreReferences = plants.length;
 
     const quantiteTotale = plants.reduce(function(total, plant) {
-        return total + plant.quantity
-    }, 0)
+        return total + plant.quantity;
+    }, 0);
 
     const valeurTotale = plants.reduce(function(total, plant) {
-        return total + (plant.quantity * plant.price)
-    }, 0)
+        return total + (plant.quantity * plant.price);
+    }, 0);
 
     totalReferences.textContent = nombreReferences;
     totalUnits.textContent = quantiteTotale;
@@ -53,6 +61,17 @@ function afficherPlantes() {
         copie.querySelector(".plantCategory").textContent = plant.category;
         copie.querySelector(".plantQuantity").textContent = plant.quantity;
         copie.querySelector(".plantPrice").textContent = plant.price;
+
+        const scientificName = copie.querySelector(".plantSientificName");
+        const quantity = copie.querySelector(".plantQuantity");
+
+    if (plant.quantity <= 5) {
+    scientificName.textContent = "Stock critique";
+    scientificName.classList.remove("bg-green-100", "text-green-700");
+    scientificName.classList.add("bg-red-100", "text-red-700");
+
+    quantity.classList.add("text-red-600");
+}
 
         const editBtn = copie.querySelector(".editBtn");
         const deleteBtn = copie.querySelector(".deleteBtn");
