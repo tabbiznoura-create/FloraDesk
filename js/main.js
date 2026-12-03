@@ -15,10 +15,30 @@ const addForm = document.querySelector("#addForm");
 const cancelAdd = document.querySelector("#cancelAdd");
 const addImage = document.querySelector("#addImage");
 
+const totalReferences = document.querySelector("#totalReferences");
+const totalUnits = document.querySelector("#totalUnits");
+const totalValeur = document.querySelector("#totalValeur");
+
 let plants = [];
 let plantToDelete = null;
 let plantToEdit = null;
 let imageData = "";
+
+function calculerKPI() {
+    const nombreReferences = plants.length
+
+    const quantiteTotale = plants.reduce(function(total, plant) {
+        return total + plant.quantity
+    }, 0)
+
+    const valeurTotale = plants.reduce(function(total, plant) {
+        return total + (plant.quantity * plant.price)
+    }, 0)
+
+    totalReferences.textContent = nombreReferences;
+    totalUnits.textContent = quantiteTotale;
+    totalValeur.textContent = valeurTotale.toFixed(2) + " DH";
+}
 
 // Afficher les plantes
 function afficherPlantes() {
@@ -159,6 +179,7 @@ if(!nameRegex.test(nouveauNom.trim())) {
 
     localStorage.setItem("floradesk-plants", JSON.stringify(plants))
     afficherPlantes()
+    calculerKPI();
 
     addForm.reset()
     addModal.classList.add("hidden")
@@ -185,7 +206,10 @@ const nouveauPrice = Number(document.querySelector("#editPrice").value);
     plantToEdit.price = nouveauPrice;
 
     localStorage.setItem("floradesk-plants", JSON.stringify(plants))
+
     afficherPlantes()
+    calculerKPI();
+
     editModal.classList.add("hidden")
     plantToEdit = null;
 })
@@ -214,6 +238,7 @@ fetch("./js/plants.json")
         }
 
         afficherPlantes();
+        calculerKPI();
     })
     .catch(function(error) {
         console.log("Erreur :", error);
@@ -235,6 +260,7 @@ confirmDelete.addEventListener("click", function() {
     localStorage.setItem("floradesk-plants", JSON.stringify(plants));
 
     afficherPlantes();
+    calculerKPI();
 
     deleteModal.classList.add("hidden");
     plantToDelete = null;
