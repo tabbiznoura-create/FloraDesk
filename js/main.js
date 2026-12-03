@@ -312,9 +312,12 @@ confirmDelete.addEventListener("click", function() {
 
 // API de la météo
 
+const careAdvice = document.querySelector("#careAdvice");
+
 const temperature = document.querySelector("#Temperature");
 const windSpeed = document.querySelector("#windSpeed");
-const humidity = document.querySelector("#humidity");
+const precipitation = document.querySelector("#precipitation");
+
 const villeChoisie = document.querySelector("#VilleChoisie");
 
 const weatherLoading = document.querySelector("#weatherLoading");
@@ -329,6 +332,9 @@ villeSelect.addEventListener("change", async function() {
         return;
     }
 
+    weatherLoading.classList.remove("hidden");
+    weatherError.classList.add("hidden");
+
     try {
         const ville = await obtenirCoordonnees(nomVille);
 
@@ -338,18 +344,27 @@ villeSelect.addEventListener("change", async function() {
         );
 
         temperature.textContent = meteo.temperature_2m + " °C";
-
         windSpeed.textContent = meteo.wind_speed_10m + " km/h";
-
-        humidity.textContent = meteo.relative_humidity_2m + " %";
-
+        precipitation.textContent = meteo.precipitation + " mm";
         villeChoisie.textContent = ville.name;
 
-        console.log(meteo);
-
+        afficherConseil(meteo);
 
     } catch (error) {
         console.log(error.message);
+
+        if (error.message === "Ville introuvable") {
+            weatherError.textContent = "Ville introuvable. Veuillez choisir une autre ville.";
+        } else if (!navigator.onLine) {
+            weatherError.textContent = "Vous êtes hors connexion. Vérifiez votre connexion Internet.";
+        } else {
+            weatherError.textContent = "Erreur lors du chargement de la météo.";
+        }
+
+        weatherError.classList.remove("hidden");
+
+    } finally {
+        weatherLoading.classList.add("hidden");
     }
 });
 
@@ -372,7 +387,7 @@ async function obtenirCoordonnees(nomVille) {
 }
 
 async function obtenirMeteo(latitude, longitude) {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,relative_humidity_2m&timezone=auto`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation&timezone=auto`;
 
     const response = await fetch(url);
 
@@ -383,4 +398,20 @@ async function obtenirMeteo(latitude, longitude) {
     const data = await response.json();
 
     return data.current;
+}
+
+function afficherConseil(meteo) {
+    let conseil = "";
+
+    if (meteo.precipitation > 0) {
+        conseil = "Risque de pluie : réduisez l'arrosage extérieur.";
+    } else if (meteo.temperature_2m >= 30) {
+        conseil = "Forte chaleur : arrosez les plantes tôt le matin.";
+    } else if (meteo.wind_speed_10m >= 30) {
+        conseil = "Vent fort : protégez les plantes fragiles.";
+    } else {
+        conseil = "Conditions favorables : continuez l'entretien habituel.";
+    }
+
+    careAdvice.textContent = conseil;
 }
