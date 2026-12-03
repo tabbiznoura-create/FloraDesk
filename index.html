@@ -111,11 +111,26 @@
                             </h2>
 
                             
-                <select id="ville"
-                class="border border-gray-200 rounded-lg p-2 outline-none focus:ring-2 focus:ring-green-500 shadow-sm"
-                >
-                <option value="">Chargement des villes...</option>
-                </select>
+<select id="ville" class="border border-gray-200 rounded-lg p-2">
+    <option value="">Choisir une ville</option>
+    <option value="Nador">Nador</option>
+    <option value="Oujda">Oujda</option>
+    <option value="Rabat">Rabat</option>
+    <option value="Casablanca">Casablanca</option>
+    <option value="Agadir">Agadir</option>
+    <option value="Marrakech">Marrakech</option>
+    <option value="Meknès">Meknès</option>
+    <option value="Fès">Fès</option>
+    <option value="Tanger">Tanger</option>
+    <option value="Tétouan">Tétouan</option>
+    <option value="Safi">Safi</option>
+    <option value="Youssoufia">Youssoufia</option>
+    <option value="Béni Mellal">Béni Mellal</option>
+    <option value="Errachidia">Errachidia</option>
+    <option value="Essaouira">Essaouira</option>
+
+
+</select>
                         
 
             </div>
@@ -126,7 +141,7 @@
                 
                     <div>
                         <p class="font-bold text-green-950 my-2 text-4xl" id="Temperature">-- °C</p>
-                        <p id="VilleChoisie" class="text-xl text-gray-700 font-medium">Nador</p>
+                        <p id="VilleChoisie" class="text-xl text-gray-700 font-medium">--</p>
                         <p id="weatherDescription" class="text-gray-500">Conditions météorologiques</p>
                     </div>
 
@@ -142,10 +157,10 @@
                     </div>
 
                     <div class="flex items-center gap-3">
-                        <i data-lucide="cloud-rain" class="text-green-700"></i>
+                        <i data-lucide="droplets" class="text-green-700"></i>
                         <div>
-                            <p class="text-sm text-gray-500">Précipitations</p>
-                            <p id="precipitation" class="font-semibold">-- mm</p>
+                            <p class="text-sm text-gray-500">Humidité</p>
+                            <p id="humidity" class="font-semibold">-- %</p>
                         </div>
                     </div>
                 </article>
@@ -168,7 +183,7 @@
                     Les conseils de soin apparaitre ici.</p>
             </div>
                 
-            </section>
+    </section>
 
 
 
@@ -184,7 +199,7 @@
             Inventaire des plantes
         </h2>
         <p>
-            Gérez vos pmanntes en stock.
+            Gérez vos plantes en stock.
         </p>
     </div>
     
@@ -237,6 +252,18 @@
     id="plantsContainer"
     class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
     </div>
+
+    <p id="plantsLoading" class="hidden">
+    Chargement des plantes...
+    </p>
+
+    <p id="plantsError" class="hidden text-red-600 bg-red-50">
+    Erreur : vous êtes hors connexion. Les données sauvegardées sont affichées.
+    </p>
+
+    <p id="emptyState" class="hidden">
+    Aucune plante disponible.
+    </p>
 
     <template id="plantTemplate">
         <article class="border border-gray-200 rounded-xl overflow-hidden shadow-lg">

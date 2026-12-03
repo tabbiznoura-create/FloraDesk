@@ -19,6 +19,10 @@ const totalReferences = document.querySelector("#totalReferences");
 const totalUnits = document.querySelector("#totalUnits");
 const totalValeur = document.querySelector("#totalValeur");
 
+const plantsLoading = document.querySelector("#plantsLoading");
+const plantsError = document.querySelector("#plantsError");
+const emptyState = document.querySelector("#emptyState");
+
 let plants = [];
 let plantToDelete = null;
 let plantToEdit = null;
@@ -51,6 +55,14 @@ function calculerKPI() {
 // Afficher les plantes
 function afficherPlantes() {
     plantsContainer.replaceChildren();
+
+    emptyState.classList.add("hidden");
+
+        if (plants.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+    }
+
 
     plants.forEach(function(plant) {
         const copie = template.content.cloneNode(true);
@@ -239,18 +251,24 @@ cancelEdit.addEventListener("click", function() {
 })
 
 // Charger les plantes
-fetch("./js/plants.json")
-    .then(function(response) {
+async function chargerPlantes() {
+    plantsLoading.classList.remove("hidden");
+    plantsError.classList.add("hidden");
+    emptyState.classList.add("hidden");
+
+    try {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        const response = await fetch("./js/plants.json");
+
         if (!response.ok) {
             throw new Error("Erreur de chargement");
         }
 
-        return response.json();
-    })
-    .then(function(data) {
+        const data = await response.json();
+
         const plantesSauvegardees = localStorage.getItem("floradesk-plants");
 
-        if (plantesSauvegardees) {
+        if (plantesSauvegardees !== null) {
             plants = JSON.parse(plantesSauvegardees);
         } else {
             plants = data.plants;
@@ -258,11 +276,18 @@ fetch("./js/plants.json")
 
         afficherPlantes();
         calculerKPI();
-    })
-    .catch(function(error) {
-        console.log("Erreur :", error);
-        plantsContainer.textContent = "Impossible de charger les plantes.";
-    });
+
+    } catch (error) {
+        console.log("Erreur :", error.message);
+        plantsError.textContent = "Erreur : vous êtes hors connexion. Les données sauvegardées sont affichées.";
+        plantsError.classList.remove("hidden");
+
+    } finally {
+        plantsLoading.classList.add("hidden");
+    }
+}
+
+chargerPlantes();
 
 // Annuler la suppression
 cancelDelete.addEventListener("click", function() {
@@ -284,3 +309,78 @@ confirmDelete.addEventListener("click", function() {
     deleteModal.classList.add("hidden");
     plantToDelete = null;
 });
+
+// API de la météo
+
+const temperature = document.querySelector("#Temperature");
+const windSpeed = document.querySelector("#windSpeed");
+const humidity = document.querySelector("#humidity");
+const villeChoisie = document.querySelector("#VilleChoisie");
+
+const weatherLoading = document.querySelector("#weatherLoading");
+const weatherError = document.querySelector("#weatherError");
+
+const villeSelect = document.querySelector("#ville");
+
+villeSelect.addEventListener("change", async function() {
+    const nomVille = villeSelect.value;
+
+    if (nomVille === "") {
+        return;
+    }
+
+    try {
+        const ville = await obtenirCoordonnees(nomVille);
+
+        const meteo = await obtenirMeteo(
+            ville.latitude,
+            ville.longitude
+        );
+
+        temperature.textContent = meteo.temperature_2m + " °C";
+
+        windSpeed.textContent = meteo.wind_speed_10m + " km/h";
+
+        humidity.textContent = meteo.relative_humidity_2m + " %";
+
+        villeChoisie.textContent = ville.name;
+
+        console.log(meteo);
+
+
+    } catch (error) {
+        console.log(error.message);
+    }
+});
+
+async function obtenirCoordonnees(nomVille) {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nomVille)}&count=1&language=fr&countryCode=MA`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Erreur lors de la recherche de la ville");
+    }
+
+    const data = await response.json();
+
+    if (!data.results || data.results.length === 0) {
+        throw new Error("Ville introuvable");
+    }
+
+    return data.results[0];
+}
+
+async function obtenirMeteo(latitude, longitude) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,relative_humidity_2m&timezone=auto`;
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Impossible de charger la météo");
+    }
+
+    const data = await response.json();
+
+    return data.current;
+}
