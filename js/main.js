@@ -72,21 +72,75 @@ cancelAdd.addEventListener("click", function() {
     addModal.classList.add("hidden");
     addForm.reset();
 });
+const nameError = document.querySelector("#nameError");
+const scientificNameError = document.querySelector("#scientificNameError");
+const categoryError = document.querySelector("#categoryError");
+const quantityError = document.querySelector("#quantityError");
+const priceError = document.querySelector("#priceError");
+const imageError = document.querySelector("#imageError");
 
 addForm.addEventListener("submit", function(e){
-    e.preventDefault
+    e.preventDefault()
     const nouveauNom = document.querySelector("#addName").value;
     const nouveauScientificName = document.querySelector("#addScientificName").value;
     const nouvelleCategorie = document.querySelector("#addCategory").value;
     const nouvelleQuantite = Number(document.querySelector("#addQuantity").value);
     const nouveauPrix = Number(document.querySelector("#addPrice").value);
 
-    const fichier = addImage.files[0]
+    nameError.textContent = "";
+    scientificNameError.textContent = "";
+    categoryError.textContent = "";
+    quantityError.textContent = "";
+    priceError.textContent = "";
+    imageError.textContent = "";
+
+    const nameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
+
+if(!nameRegex.test(nouveauNom.trim())) {
+    nameError.textContent = "Le nom doit contenir au moins 2 lettres."
+    return
+}
+
+    const scientificNameRegex = /^[A-Za-zÀ-ÿ\s'-]{2,50}$/;
+
+    if (!scientificNameRegex.test(nouveauScientificName.trim())) {
+        scientificNameError.textContent = "Le nom scientifique doit contenir entre   2 et 50 caractères."
+        return
+    }
+
+    const categoryRegex = /^[A-Za-zÀ-ÿ\s'-]{2,30}$/;
+
+    if (!categoryRegex.test(nouvelleCategorie.trim())) {
+    categoryError.textContent = "La catégorie doit contenir entre 2 et 30 caractères.";
+    return;
+    }
+
+    const quantityInput = document.querySelector("#addQuantity");
+
+    if (quantityInput.value.trim() === "" || !Number.isInteger(nouvelleQuantite) || nouvelleQuantite < 0) {
+    quantityError.textContent = "La quantité doit être un nombre entier positif ou égal à 0.";
+    return;
+    }
+
+    const priceInput = document.querySelector("#addPrice");
+
+    if (priceInput.value.trim() === "" || !Number.isFinite(nouveauPrix) || nouveauPrix <= 0) {
+    priceError.textContent = "Le prix doit être supérieur à 0.";
+    return;
+    }
+
+    const fichier = addImage.files[0];
 
     if (!fichier) {
-        console.log("Choisis une photo")
-        return;
+    imageError.textContent = "Veuillez choisir une photo.";
+    return;
     }
+
+   if (!fichier.type.startsWith("image/")) {
+    imageError.textContent = "Veuillez choisir un fichier image valide.";
+    return;
+    }
+
     const lecteur = new FileReader()
 
     lecteur.onload = function() {
@@ -99,7 +153,7 @@ addForm.addEventListener("submit", function(e){
     quantity: nouvelleQuantite,
     price: nouveauPrix,
     image: lecteur.result
-};
+    };
 
     plants.push(nouvellePlante)
 
@@ -112,8 +166,11 @@ addForm.addEventListener("submit", function(e){
     lecteur.readAsDataURL(fichier)
 })
 
+
+
+
 editForm.addEventListener("submit", function(e){
-e.preventDefault()
+e.preventDefault();
 
 const nouveauNom = document.querySelector("#editName").value;
 const nouveauScientificName = document.querySelector("#editScientificName").value;
