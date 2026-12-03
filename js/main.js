@@ -420,6 +420,8 @@ villeSelect.addEventListener("change", async function() {
         return;
     }
 
+    localStorage.setItem("floradesk-ville", nomVille);
+
     weatherLoading.classList.remove("hidden");
     weatherError.classList.add("hidden");
 
@@ -455,6 +457,17 @@ villeSelect.addEventListener("change", async function() {
         weatherLoading.classList.add("hidden");
     }
 });
+
+
+
+const villeSauvegardee = localStorage.getItem("floradesk-ville");
+
+if (villeSauvegardee) {
+    villeSelect.value = villeSauvegardee;
+    villeSelect.dispatchEvent(new Event("change"));
+}
+
+
 
 async function obtenirCoordonnees(nomVille) {
     const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nomVille)}&count=1&language=fr&countryCode=MA`;
@@ -503,3 +516,4 @@ function afficherConseil(meteo) {
 
     careAdvice.textContent = conseil;
 }
+
