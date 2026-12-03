@@ -23,6 +23,10 @@ const plantsLoading = document.querySelector("#plantsLoading");
 const plantsError = document.querySelector("#plantsError");
 const emptyState = document.querySelector("#emptyState");
 
+const searchPlant = document.querySelector("#searchPlant");
+const categoryFilter = document.querySelector("#categoryFilter");
+const sortPlants = document.querySelector("#sortPlants");
+
 let plants = [];
 let plantToDelete = null;
 let plantToEdit = null;
@@ -50,21 +54,21 @@ function calculerKPI() {
     totalReferences.textContent = nombreReferences;
     totalUnits.textContent = quantiteTotale;
     totalValeur.textContent = valeurTotale.toFixed(2) + " DH";
-}
+    }
 
 // Afficher les plantes
-function afficherPlantes() {
+    function afficherPlantes(listePlantes = plants) {
     plantsContainer.replaceChildren();
 
     emptyState.classList.add("hidden");
 
-        if (plants.length === 0) {
+        if (listePlantes.length === 0) {
         emptyState.classList.remove("hidden");
         return;
     }
 
 
-    plants.forEach(function(plant) {
+    listePlantes.forEach(function(plant) {
         const copie = template.content.cloneNode(true);
 
         copie.querySelector(".plantImage").src = plant.image;
@@ -112,6 +116,80 @@ function afficherPlantes() {
 
     lucide.createIcons();
 }
+
+function actualiserAffichage() {
+
+    const recherche = searchPlant.value.trim().toLowerCase();
+    const categorie = categoryFilter.value;
+
+    console.log("Catégorie choisie:", categorie);
+
+
+    
+    const tri = sortPlants.value;
+    console.log("La fonction fonctionne");
+console.log("Plants:", plants);
+console.log("Recherche:", recherche);
+
+    // Recherche et filtre
+    let resultats = plants.filter(function(plant) {
+
+        const nom = plant.name.toLowerCase();
+        const nomScientifique = plant.scientificName.toLowerCase();
+
+        const correspondRecherche =
+            nom.includes(recherche) ||
+            nomScientifique.includes(recherche);
+
+        const correspondCategorie =
+            categorie === "all" ||
+            plant.category === categorie;
+            if (plant.name.toLowerCase().includes("jas")) {
+    console.log("Jasmin trouvé:", plant);
+}
+
+        return correspondRecherche && correspondCategorie;
+    });
+
+    // Tri
+    resultats.sort(function(a, b) {
+
+        if (tri === "name-asc") {
+            return a.name.localeCompare(b.name);
+        }
+
+        if (tri === "name-desc") {
+            return b.name.localeCompare(a.name);
+        }
+
+        if (tri === "prix-asc") {
+            return Number(a.price) - Number(b.price);
+        }
+
+        if (tri === "prix-desc") {
+            return Number(b.price) - Number(a.price);
+        }
+
+        if (tri === "stock") {
+            return Number(a.quantity) - Number(b.quantity);
+        }
+
+    });
+
+    // Afficher les résultats
+    afficherPlantes(resultats);
+}
+
+// Recherche pendant la frappe
+searchPlant.addEventListener("input", actualiserAffichage);
+
+// Filtrer par catégorie
+categoryFilter.addEventListener("change", actualiserAffichage);
+
+// Trier les plantes
+sortPlants.addEventListener("change", actualiserAffichage);
+
+
 
 const addPlantBtn = document.querySelector("#addPlantBtn");
 
@@ -209,7 +287,7 @@ if(!nameRegex.test(nouveauNom.trim())) {
     plants.push(nouvellePlante)
 
     localStorage.setItem("floradesk-plants", JSON.stringify(plants))
-    afficherPlantes()
+    actualiserAffichage();
     calculerKPI();
 
     addForm.reset()
@@ -230,6 +308,7 @@ const nouveauCategory = document.querySelector("#editCategory").value;
 const nouveauQuantity = Number(document.querySelector("#editQuantity").value);
 const nouveauPrice = Number(document.querySelector("#editPrice").value);
 
+
     plantToEdit.name = nouveauNom;
     plantToEdit.scientificName = nouveauScientificName;
     plantToEdit.category = nouveauCategory;
@@ -238,7 +317,7 @@ const nouveauPrice = Number(document.querySelector("#editPrice").value);
 
     localStorage.setItem("floradesk-plants", JSON.stringify(plants))
 
-    afficherPlantes()
+    actualiserAffichage();
     calculerKPI();
 
     editModal.classList.add("hidden")
@@ -274,7 +353,7 @@ async function chargerPlantes() {
             plants = data.plants;
         }
 
-        afficherPlantes();
+        actualiserAffichage();
         calculerKPI();
 
     } catch (error) {
@@ -299,11 +378,20 @@ cancelDelete.addEventListener("click", function() {
 confirmDelete.addEventListener("click", function() {
     plants = plants.filter(function(plant) {
         return plant.id !== plantToDelete;
+
+
+
+
+        console.log("Catégorie plante :", plant.category);
+        console.log("Catégorie choisie :", categorie);
+
+
+
     });
 
     localStorage.setItem("floradesk-plants", JSON.stringify(plants));
 
-    afficherPlantes();
+    actualiserAffichage();
     calculerKPI();
 
     deleteModal.classList.add("hidden");
