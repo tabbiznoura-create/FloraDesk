@@ -7,15 +7,15 @@
     
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <script src="https://unpkg.com/lucide@latest"></script>
-        <script src="./js/main.js" defer></script>
+        <script type="module" src="./js/main.js" defer></script>
 </head>
 <body class="bg-green-50">
     <!-- Navbar -->
      <div class="flex min-h-screen">
         <!-- sidebar -->
-            <aside class="w-16 md:w-52 lg:w-64 shrink-0 bg-green-950 text-white p-2 md:p-5 flex flex-col">            
+            <aside class="w-16 md:w-52 lg:w-64 shrink-0 bg-green-950 text-white p-2 md:p-5 flex flex-col sticky top-0 h-screen">            
             
-                <div class="mb-10">
+                <div class="flex flex-col items-center text-center mb-10">
 
                 <img 
             class="h-10 w-10 md:h-16 md:w-16 object-cover object-[center_90%] rounded-full flex flex-col" 
@@ -29,11 +29,11 @@
 
             <nav class="flex flex-col gap-3">
             
-                    <a href="" title="Tableau de bord" class="flex items-center justify-center md:justify-start gap-3 bg-green-800 p-3 hover:bg-green-800 rounded-lg"><i data-lucide="layout-dashboard"></i>
+                    <a href="#tableau-de-bord" title="Tableau de bord" class="flex items-center justify-center md:justify-start gap-3 bg-green-800 p-3 hover:bg-green-800 rounded-lg"><i data-lucide="layout-dashboard"></i>
                         <span class="hidden md:inline">Tableau de bord</span></a>
                     
-                    <a href="" title="gestion des plantes" class="flex items-center justify-center md:justify-start gap-3 p-3 hover:bg-green-800 rounded-lg"><i data-lucide="sprout"></i>
-                        <span class="hidden md:inline">Gestion des plantes</span></a>
+                    <a href="#down" title="Gestion" class="flex items-center justify-center md:justify-start gap-3 p-3 hover:bg-green-800 rounded-lg"><i data-lucide="sprout"></i>
+                        <span class="hidden md:inline" >Gestion des plantes</span></a>
             
                     <a href="" title="stock" class="flex items-center justify-center md:justify-start gap-3 p-3 hover:bg-green-800 rounded-lg"><i data-lucide="package"></i>
                         <span class="hidden md:inline">stock</span></a>
@@ -47,6 +47,8 @@
                     <a href="" title="Paramètres" class="flex items-center justify-center md:justify-start gap-3 hover:bg-green-800 p-3 rounded-lg"><i data-lucide="settings"></i>
                         <span class="hidden md:inline">Paramètres</span></a>
             </nav>
+
+            
             <button class="flex items-center justify-center md:jistify-start gap-3 p-3 mt-auto hover:bg-green-800 rounded-lg"
             aria-label="deconnexion">
                 <i data-lucide="log-out"></i>
@@ -58,45 +60,94 @@
             
         </aside>
 
-        <main class="flex-1 min-w-0 p-3 sm:p-4 md:p-6">
-            <div class="mb-8">
-            <h1 class="text-2xl font-bold text-green-950">Bonjour Utilisateur !👋</h1>
-            <p class="text-gray-500 mt-1">Voici un aperçu de votre pépinière aujourd'hui.</p>
+        <main class=" min-w-0 p-3 sm:p-4 md:p-6 ">
+            <div class="relative min-h-[110px] ">
+
+                <div class="mb-8">
+                    <h1 class="text-2xl font-bold text-green-950">Bonjour Utilisateur !👋</h1>
+                    <p class="text-gray-500 mt-1">Voici un aperçu de votre pépinière aujourd'hui.</p>
+                </div>
+                <img src="assets/Images/11.png" alt="" 
+                class="absolute lg:-top-30 lg:-right-25
+                w-[350px] sm:w-[450px] lg:w-[125]
+                h-auto object-contain object-right
+                lg:scale-50 pointer-events-none
+
+                md:scale-40
+                md:-top-35 md:-right-40
+
+                scale-35 -top-28 -right-38
+
+                ">
+
+                <img src="assets/Images/11.png" alt="" 
+                class="absolute lg:-top-35 lg:right-26
+                w-[350px] sm:w-[450px] lg:w-[125]
+                h-auto object-contain object-right
+                lg:scale-70 pointer-events-none
+
+                md:scale-50
+                md:-top-40 md:-right-10   
+
+                scale-23 -top-20 -right-25">
+
+                 <img src="assets/Images/11.png" alt="" 
+                class="absolute lg:-top-35 lg:right-100
+                w-[350px] sm:w-[450px] lg:w-[125]
+                h-auto object-contain object-right
+                lg:scale-50 pointer-events-none
+                
+                lg:hidden
+                hidden
+                ">
+
+                <img src="assets/Images/11.png" alt="" 
+                class="absolute lg:-top-35 lg:right-135
+                w-[350px] sm:w-[450px] lg:w-[125]
+                h-auto object-contain object-right
+                lg:scale-25 pointer-events-none
+
+
+
+                md:hidden
+                hidden md:block">
+                
             </div>
 
 
 
+<section id="tableau-de-bord" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
 
-<section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-
-            <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex items-center gap-3 ">
-                <img src="assets/Images/6.png" alt=""
-                class="h-11 w-11 rounded-full " >
+            <div class="relative min-h-[110px] overflow-hidden bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex items-center gap-3">                
+                    <img src="assets/Images/6.png" alt="" class="h-11 w-11 rounded-full z-10" >
                 <div>
                     <h2 id="totalReferences" class="text-2xl font-bold text-green-950">0</h2>
                     <p class="text-sm text-gray-500">Réfèrences en stock</p>
                 </div>
+                <img src="assets/Images/8.png" alt="plante" class="absolute right-0 top-0 h-full w-1/2 object-contain object-right scale-125">
+                
             </div>
 
-
-
-
-            <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex items-center gap-3">
+            <div class="relative min-h-[110px] overflow-hidden bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex items-center gap-3">
                 <img src="assets/Images/4.png" alt=""
                 class="h-11 w-11 rounded-full ">
                 <div>
                     <h2 id="totalUnits" class="text-2xl font-bold text-green-950">0</h2>
                     <p class="text-sm text-gray-500">Unités en stock</p>
                 </div>
+                <img src="assets/Images/7.png" alt="plante" class="absolute right-0 top-0 h-full w-1/2 object-contain object-right scale-125">
+                
             </div>
             
-            <div class="bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex items-center gap-3">
+            <div class="relative min-h-[110px] overflow-hidden bg-white rounded-xl shadow-lg border border-gray-100 p-5 flex items-center gap-3">
                 <img src="assets/Images/5.png" alt=""
                 class="h-11 w-11 rounded-full ">
                 <div>
                     <h2 id="totalValeur" class="text-2xl font-bold text-green-950">0</h2>
                     <p class="text-sm text-gray-500">Valeur totale</p>
                 </div>
+                <img src="assets/Images/9.png" alt="plante" class="absolute right-0 top-0 h-full w-1/2 object-contain object-right scale-125">
+                
             </div>
 
     
@@ -111,8 +162,8 @@
                             </h2>
 
                             
-<select id="ville" class="border border-gray-200 rounded-lg p-2">
-    <option value="">Choisir une ville</option>
+<select id="ville" class="border border-gray-200 rounded-lg p-2 shadow-sm">
+    <option value="" disabled>Choisir une ville</option>
     <option value="Nador">Nador</option>
     <option value="Oujda">Oujda</option>
     <option value="Rabat">Rabat</option>
@@ -157,7 +208,7 @@
                     </div>
 
                     <div class="flex items-center gap-3">
-                        <i data-lucide="droplets" class="text-green-700"></i>
+                        <i data-lucide="cloud-rain" class="text-green-700"></i>
                     <div>
                     <p class="text-sm text-gray-500">Précipitations</p>
                     <p id="precipitation" class="font-semibold">-- mm</p>
@@ -189,7 +240,7 @@
 
 
     <!-- Inventaire récent -->
-     <section class="bg-white p-5 rounded-xl shadow-lg border border-green-100">
+     <section id="down" class="bg-white p-5 rounded-xl shadow-lg border border-green-100">
 
 
 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-5">
@@ -223,11 +274,11 @@
     type="search"
     id="searchPlant"
     placeholder="Rechercher une plante..."
-    class="border border-gray-200 p-3 rounded-lg outline-none focus:ring-2 focus:ring-green-500"
+    class="border border-gray-200 p-3 rounded-lg outline-none focus:ring-2 focus:ring-green-500 shadow-sm"
     >
 
     <select id="categoryFilter"
-    class="border border-gray-200 p-3 rounded-lg outline-none"
+    class="border border-gray-200 p-3 rounded-lg outline-none shadow-sm"
     >
     <option value="all">Toutes les catégories</option>
     <option value="Plante ornementale">Ornementale</option>
@@ -239,7 +290,7 @@
     </select>
 
     <select id="sortPlants"
-    class="border border-gray-200 p-3 rounded-lg outline-none">
+    class="border border-gray-200 p-3 rounded-lg outline-none shadow-sm">
 
     <option value="name-asc">A-Z</option>
     <option value="name-desc">Z-A</option>
@@ -271,7 +322,7 @@
         <article class="border border-gray-200 rounded-xl overflow-hidden shadow-lg">
 
                         <img
-                            src=""
+                            src="#"
                             alt="plante photo"
                             class="plantImage w-full h-40 object-cover"
                         >
