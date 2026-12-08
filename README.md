@@ -176,8 +176,9 @@ Ouvrir le fichier `index.html` avec l'extension **Live Server** de Visual Studio
 
 - **Repository GitHub :** https://github.com/tabbiznoura-create/FloraDesk
 - **Application en ligne :** https://tabbiznoura-create.github.io/FloraDesk/
+- **Présentation du projet :** https://canva.link/043rbw9pyds4a3n
+- **Github project :** https://github.com/users/tabbiznoura-create/projects/7
 
-- **Présentation du projet :** https://canva.link/cnvazgyle2d71gx
 
 ## 9. Réalisation
 
