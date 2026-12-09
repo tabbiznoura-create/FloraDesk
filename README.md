@@ -103,7 +103,6 @@ Cette API permet de récupérer les conditions météorologiques à partir des c
 - **JavaScript Vanilla (ES6+)** — Gestion des fonctionnalités et des interactions.
 - **Fetch API** — Communication avec les API.
 - **Open-Meteo** — Données météorologiques et géolocalisation.
-- **LocalStorage** — Sauvegarde des données dans le navigateur.
 - **Lucide Icons** — Icônes de l'interface.
 
 ### Concepts JavaScript utilisés

@@ -286,3 +286,5 @@ plants = supprimerPlante(plants, plantToDelete);
 });
 
 initialiserMeteo();
+
+console.log("JavaScript fonctionne !");

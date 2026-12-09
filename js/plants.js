@@ -1,5 +1,3 @@
-import { recupererPlantes } from "./storage.js";
-
 // Récupérer les plantes
 export async function obtenirPlantes() {
     await new Promise(resolve => setTimeout(resolve, 2000));
