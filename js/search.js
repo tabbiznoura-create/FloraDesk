@@ -48,15 +48,3 @@ export function trierPlantes(plants, tri) {
 
     return resultats;
 }
-
-export function sauvegarderPlantes(plants) {
-    localStorage.setItem("floradesk-plants", JSON.stringify(plants));
-}
-
-export function sauvegarderVille(ville) {
-    localStorage.setItem("floradesk-ville", ville);
-}
-
-export function recupererVille() {
-    return localStorage.getItem("floradesk-ville");
-}

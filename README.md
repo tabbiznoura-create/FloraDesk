@@ -74,12 +74,6 @@ Les données initiales des plantes sont chargées depuis un fichier JSON, tandis
 - Gestion des erreurs avec `try/catch`.
 - Affichage d'un message si la ville est introuvable ou si la connexion Internet est indisponible.
 
-### Bonus — Sauvegarde avec localStorage
-
-- Sauvegarde automatique des modifications de l'inventaire.
-- Conservation de la dernière ville sélectionnée.
-- Récupération des données sauvegardées après le rechargement de la page.
-
 ## 3. API utilisée
 
 FloraDesk utilise l'API **Open-Meteo** pour récupérer les données météorologiques des villes marocaines.
@@ -120,7 +114,6 @@ Cette API permet de récupérer les conditions météorologiques à partir des c
 - `forEach`, `filter`, `reduce` et `sort`.
 - `async/await` et `try/catch`.
 - Expressions régulières (Regex).
-- `localStorage`.
 
 ## 5. Structure du projet
 
@@ -135,7 +128,6 @@ FloraDesk/
     ├── main.js
     ├── api.js
     ├── validation.js
-    ├── storage.js
     ├── search.js
     ├── ui.js
     ├── weather.js

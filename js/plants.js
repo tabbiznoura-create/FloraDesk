@@ -11,12 +11,6 @@ export async function obtenirPlantes() {
     }
 
     const data = await response.json();
-
-    const plantesSauvegardees = recupererPlantes();
-
-    if (plantesSauvegardees !== null) {
-        return plantesSauvegardees;
-    } else {
         return data.plants;
-    }
+    
 }

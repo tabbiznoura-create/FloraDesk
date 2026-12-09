@@ -3,11 +3,6 @@ import {
     obtenirMeteo
 } from "./api.js";
 
-import {
-    sauvegarderVille,
-    recupererVille
-} from "./storage.js";
-
 
 export function initialiserMeteo() {
     const careAdvice = document.querySelector("#careAdvice");
@@ -31,7 +26,6 @@ export function initialiserMeteo() {
             return;
         }
 
-        sauvegarderVille(nomVille);
 
         weatherLoading.classList.remove("hidden");
         weatherError.classList.add("hidden");
@@ -68,14 +62,6 @@ export function initialiserMeteo() {
             weatherLoading.classList.add("hidden");
         }
     });
-
-
-    const villeSauvegardee = recupererVille();
-
-    if (villeSauvegardee) {
-        villeSelect.value = villeSauvegardee;
-        villeSelect.dispatchEvent(new Event("change"));
-    }
 }
 
 

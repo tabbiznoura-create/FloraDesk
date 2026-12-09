@@ -10,10 +10,6 @@ import {
 } from "./validation.js";
 
 import {
-    sauvegarderPlantes
-} from "./storage.js";
-
-import {
     obtenirPlantes
 } from "./plants.js";
 
@@ -203,7 +199,6 @@ if (!validerImage(fichier)) {
 
     ajouterPlante(plants, nouvellePlante);
 
-    sauvegarderPlantes(plants);
     actualiserAffichage();
     calculerKPI(plants, totalReferences, totalUnits, totalValeur);
 
@@ -235,7 +230,6 @@ modifierPlante(plantToEdit, {
     quantity: nouveauQuantity,
     price: nouveauPrice
 });
-    sauvegarderPlantes(plants);
 
     actualiserAffichage();
     calculerKPI(plants, totalReferences, totalUnits, totalValeur);
@@ -284,7 +278,6 @@ cancelDelete.addEventListener("click", function() {
 confirmDelete.addEventListener("click", function() {
 plants = supprimerPlante(plants, plantToDelete);
 
-    sauvegarderPlantes(plants);
     actualiserAffichage();
     calculerKPI(plants, totalReferences, totalUnits, totalValeur);
 
